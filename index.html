@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Simulator Examen</title>
+<meta name="claude:search" content="Simulator Examen is a quiz trainer for exam preparation with Romanian questions and a Russian or Romanian interface. You take exams, study with instant feedback, retry mistakes, browse all answers and track results. It looks like a clean minimal flashcard and test app with light and dark themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8FAFC;--cd:#fff;--tx:#0F172A;--mu:#64748B;--bd:#E2E8F0;--pr:#2563EB;--ok:#16A34A;--no:#DC2626;--okb:#DCFCE7;--nob:#FEE2E2;--prb:#DBEAFE;--gr:#94A3B8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1220;--cd:#111B2E;--tx:#E5E7EB;--mu:#94A3B8;--bd:#243049;--okb:#12341F;--nob:#3B1618;--prb:#14284F;--pr:#3B82F6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1220;--cd:#111B2E;--tx:#E5E7EB;--mu:#94A3B8;--bd:#243049;--okb:#12341F;--nob:#3B1618;--prb:#14284F;--pr:#3B82F6;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:20px}
+h1{font-size:20px;margin:0;cursor:pointer}h2{font-size:20px;margin:0 0 14px}
+.tl{display:flex;gap:8px;align-items:center}
+.ib,.btn,.lg button,.ch button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:12px}
+.ib{width:40px;height:40px;display:grid;place-items:center}
+.lg{display:flex;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.lg button{border:0;border-radius:0;padding:8px 12px;font-weight:600;min-height:40px}
+.lg button.on,.ch button.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.ic{width:20px;height:20px;flex:none}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 18px;font-weight:600;min-height:52px;width:100%;transition:.15s}
+.btn.p{background:var(--pr);border-color:var(--pr);color:#fff}.btn:disabled{opacity:.4;cursor:default}
+.g{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.m{margin-top:14px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:20px}
+.st b{display:block;font-size:22px}.mu,.st span{color:var(--mu);font-size:13px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:14px;border:2px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:14px;font:inherit;font-size:17px;transition:.15s}
+button.opt{cursor:pointer}
+.opt i{font-style:normal;font-weight:700;width:28px;height:28px;border-radius:50%;background:var(--bd);display:grid;place-items:center;flex:none;font-size:14px}
+.opt.sel{border-color:var(--pr);background:var(--prb)}.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.no{border-color:var(--no);background:var(--nob)}
+.opt .ic{margin-left:auto}
+.bar{height:6px;background:var(--bd);border-radius:9px;overflow:hidden;margin:6px 0 14px}.bar div{height:100%;background:var(--pr);transition:.3s}
+.nv{display:flex;flex-wrap:wrap;gap:6px}.nv button{width:38px;height:38px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font:inherit;cursor:pointer}
+.nv .an{background:var(--prb);border-color:var(--pr)}.nv .cu{background:var(--pr);color:#fff;border-color:var(--pr)}
+.msg{padding:12px 14px;border-radius:12px;font-weight:600}.msg.ok{background:var(--okb);color:var(--ok)}.msg.no{background:var(--nob);color:var(--no)}
+input[type=text],input[type=number],input[type=search]{font:inherit;padding:12px;border:2px solid var(--bd);border-radius:12px;background:var(--cd);color:var(--tx);width:100%}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{padding:8px 12px;display:flex;gap:6px;align-items:center}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:9}
+.md .card{max-width:380px;width:100%}
+.lbl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}
+.dn{display:block;margin:0 auto;width:180px;height:180px}
+.pt{font-size:26px;font-weight:700;text-anchor:middle;fill:var(--tx)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+@media(max-width:420px){.opt{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script>
+const Q=[
+{id:1,q:"Ordinul de acțiune (de luptă) cuprinde:",o:{a:"Armamentul, munițiile, tehnica de luptă și direcția de atac.",b:"Apărarea antiaeriană, biologică și chimică, trecerea barajelor naturale și artificiale.",c:"Situația, misiunea, execuția, sprijinul logistic, comanda și comunicațiile."},c:"c"},
+{id:4,q:"Legătura între 3 și mai mulți corespondenți (stații radio, mașini de luptă) formează:",o:{a:"Axul radio",b:"Direcția radio",c:"Rețeaua radio"},c:"c"},
+{id:5,q:"Dimensiunile completului de mascare MKS-2P sunt:",o:{a:"3 × 6 m",b:"12 × 24 m",c:"12 × 18 m"},c:"c"},
+{id:8,q:"Completul de dozimetri individuali DP-22B este destinat pentru:",o:{a:"Depistarea infectării terenului cu particule beta și gama și aprecierea puterii dozei razelor gama.",b:"Măsurarea dozei de iradiere a personalului.",c:"Pentru depistarea și determinarea nivelului de radiație în teren."},c:"b"},
+{id:12,q:"Masa transportului amfibiu PTS este:",t:1,c:"1,7 t",acc:["1,7","1.7","1,7 t","1.7 t","1700 kg"]},
+{id:16,q:"Care este mașina pentru trasarea drumurilor:",o:{a:"BAT-M",b:"PMZ-4",c:"PZM-2"},c:"a"},
+{id:17,q:"Legătura prin mijloace radio se folosește:",o:{a:"În apărare",b:"La staționare",c:"La marș și în ofensivă"},c:"c"},
+{id:19,q:"Azimutul magnetic este unghiul format între:",o:{a:"Direcția Nord și direcția spre punctul observat (reper)",b:"Două repere din teren",c:"Direcția mișcării și reperul din teren"},c:"a"},
+{id:23,q:"Pentru toate obiectele blindate din dotarea AN stația de bază (bord) este:",o:{a:"R-123",b:"R-105",c:"PRC-127"},c:"a"},
+{id:24,q:"Clasificarea substanțelor explozive:",o:{a:"Brizante, puternice, de inițiere",b:"De inițiere, brizante, de azvârlire (pulbere)",c:"Putere majorată, putere normală, putere redusă"},c:"b"},
+{id:"extra_1",q:"Productivitatea mașinii PZM-2 la săparea tranșeelor în soluri dezghețate este:",o:{a:"100 m/h",b:"35 m/h",c:"180 m/h"},c:"b"}
+];
+const T={ru:{start:'Начать экзамен',learn:'Режим обучения',errs:'Работа над ошибками',all:'Все вопросы и ответы',total:'Всего вопросов',tests:'Пройдено тестов',best:'Лучший результат',last:'Последний результат',avg:'Средний результат',setup:'Настройки',shufQ:'Перемешивать вопросы',shufO:'Перемешивать варианты ответов',timer:'Таймер',count:'Количество вопросов',go:'Начать',back:'Назад',next:'Далее',q:'Вопрос',of:'из',finish:'Завершить экзамен',nextQ:'Следующий вопрос',right:'Правильно!',wrong:'Неправильно',ok:'Правильно',bad:'Неправильно',skip:'Пропущено',res:'Результаты',result:'Результат',time:'Время',yours:'Ваш ответ',correct:'Правильный ответ',fAll:'Все',fOk:'Только правильные',fBad:'Только неправильные',fSkip:'Пропущенные',again:'Пройти экзамен заново',repErr:'Повторить ошибки',home:'На главную',noErr:'Отлично! Все ошибки исправлены',search:'Поиск по тексту вопроса',hide:'Скрыть ответы',show:'Показать ответы',fav:'Избранное',hist:'История',reset:'Сбросить статистику',yes:'Да',no:'Отмена',okb:'ОК',resume:'Есть незавершённый тест. Продолжить?',cont:'Продолжить',drop:'Отменить',unans:'Вопросов без ответа: {n}. Завершить?',resetQ:'Удалить всю статистику и историю результатов?',typeAns:'Введите ответ',check:'Проверить',empty:'Ничего не найдено',orig:'Без перемешивания вопросы идут в исходном порядке'},
+ro:{start:'Începe examenul',learn:'Modul de învățare',errs:'Corectarea greșelilor',all:'Toate întrebările și răspunsurile',total:'Total întrebări',tests:'Teste susținute',best:'Cel mai bun rezultat',last:'Ultimul rezultat',avg:'Rezultat mediu',setup:'Setări',shufQ:'Amestecă întrebările',shufO:'Amestecă variantele de răspuns',timer:'Cronometru',count:'Numărul de întrebări',go:'Începe',back:'Înapoi',next:'Înainte',q:'Întrebarea',of:'din',finish:'Finalizează examenul',nextQ:'Următoarea întrebare',right:'Corect!',wrong:'Incorect',ok:'Corect',bad:'Incorect',skip:'Omise',res:'Rezultate',result:'Rezultat',time:'Timp',yours:'Răspunsul tău',correct:'Răspuns corect',fAll:'Toate',fOk:'Doar corecte',fBad:'Doar incorecte',fSkip:'Omise',again:'Repetă examenul',repErr:'Repetă greșelile',home:'Pagina principală',noErr:'Excelent! Toate greșelile sunt corectate',search:'Caută în textul întrebării',hide:'Ascunde răspunsurile',show:'Arată răspunsurile',fav:'Favorite',hist:'Istoric',reset:'Resetează statistica',yes:'Da',no:'Anulează',okb:'OK',resume:'Ai un test neterminat. Continui?',cont:'Continuă',drop:'Renunță',unans:'Întrebări fără răspuns: {n}. Finalizezi?',resetQ:'Ștergi toată statistica și istoricul rezultatelor?',typeAns:'Introdu răspunsul',check:'Verifică',empty:'Nimic găsit',orig:'Fără amestecare, întrebările merg în ordinea inițială'}};
+const I={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',check:'<path d="M20 6 9 17l-5-5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',play:'<path d="m6 3 14 9-14 9z"/>',book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>',rot:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>'};
+const $=s=>document.querySelector(s);
+const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const rm=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ids=()=>Q.map(x=>x.id);
+let lang=ls('se_lang','ru'),theme=ls('se_theme',null)||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+let hist=ls('se_hist',[]),wrong=ls('se_wrong',[]).filter(i=>ids().includes(i)),favs=ls('se_fav',[]),set=Object.assign({sq:true,so:true,tm:true,n:Q.length},ls('se_set',{}));
+let S={scr:'home'},U={f:'all',q:'',hide:false,open:{},fo:false},M=null;
+const t=k=>(T[lang]&&T[lang][k])||k;
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const fmt=n=>n.toFixed(2).replace('.',',')+'%';
+const tm=s=>{s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const norm=s=>String(s).toLowerCase().replace(/\s+/g,'').replace(/\./g,',');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const okQ=(x,a)=>a!=null&&a!==''&&(x.t?(x.acc||[]).concat(x.c).some(v=>norm(v)===norm(a)):a===x.c);
+const el=()=>S.el+(Date.now()-S.t0)/1000;
+const idOf=v=>Q.find(q=>String(q.id)===v).id;
+function prep(list,sq,so,n){let l=Q.filter(x=>list.includes(x.id));if(sq)l=shuf(l);if(n)l=l.slice(0,n);
+return l.map(x=>({id:x.id,q:x.q,t:x.t,c:x.c,acc:x.acc,o:x.t?[]:(so?shuf:v=>v)(Object.entries(x.o).map(([id,tx])=>({id,tx})))}))}
+function begin(mode,list,opt){const l=prep(list,opt.sq,opt.so,mode==='exam'?Math.min(Math.max(1,+opt.n||Q.length),Q.length):0);if(!l.length)return;
+S={scr:'quiz',mode,l,i:0,a:{},el:0,t0:Date.now(),tm:mode==='exam'&&!!opt.tm,opt};U.f='all';save();render()}
+function save(){if(S.scr==='quiz')sv('se_sess',Object.assign({},S,{el:el(),t0:0}))}
+function fbk(x,a){const ok=okQ(x,a);if(S.mode==='errors'){if(ok)wrong=wrong.filter(i=>i!==x.id)}else if(!ok&&!wrong.includes(x.id))wrong.push(x.id);sv('se_wrong',wrong)}
+function doFinish(){const r=S.l.map((x,k)=>{const a=S.a[x.id];return{x,a,k,st:a==null||a===''?'s':okQ(x,a)?'c':'w'}});
+const c=r.filter(z=>z.st==='c').length,w=r.filter(z=>z.st==='w').length,s=r.length-c-w,time=el(),n=r.length;
+if(S.mode==='exam'){r.forEach(z=>{if(z.st!=='c'&&!wrong.includes(z.x.id))wrong.push(z.x.id)});sv('se_wrong',wrong);hist.push({d:Date.now(),p:c/n*100,c,w,s,n,time});sv('se_hist',hist)}
+S={scr:'res',mode:S.mode,r,c,w,s,n,time,opt:S.opt,tm:S.tm};rm('se_sess');render()}
+const hd=()=>`<header><h1 data-a="go" data-v="home">Simulator Examen</h1><div class="tl"><button class="ib" data-a="theme" aria-label="Theme">${ic(theme==='dark'?'sun':'moon')}</button><div class="lg"><button data-a="lang" data-v="ru" class="${lang==='ru'?'on':''}">RU</button><button data-a="lang" data-v="ro" class="${lang==='ro'?'on':''}">RO</button></div></div></header>`;
+const homeBtn=()=>`<button class="btn m" data-a="go" data-v="home">${ic('home')}${t('home')}</button>`;
+function vHome(){const p=hist.map(h=>h.p),sess=ls('se_sess',null),sx=(l,v)=>`<div class="card"><b>${v}</b><span>${l}</span></div>`;
+const loc=lang==='ru'?'ru-RU':'ro-RO';
+return (sess?`<div class="card" style="margin-bottom:16px"><p style="margin-top:0">${t('resume')}</p><div class="g g2"><button class="btn p" data-a="resume">${t('cont')}</button><button class="btn" data-a="drop">${t('drop')}</button></div></div>`:'')+
+`<div class="g"><button class="btn p" data-a="go" data-v="setup">${ic('play')}${t('start')}</button><button class="btn" data-a="learn">${ic('book')}${t('learn')}</button><button class="btn" data-a="errs">${ic('alert')}${t('errs')} (${wrong.length})</button><button class="btn" data-a="go" data-v="all">${ic('list')}${t('all')}</button></div>`+
+`<div class="st">${sx(t('total'),Q.length)}${sx(t('tests'),hist.length)}${sx(t('best'),p.length?fmt(Math.max(...p)):'—')}${sx(t('last'),p.length?fmt(p[p.length-1]):'—')}${sx(t('avg'),p.length?fmt(p.reduce((a,b)=>a+b,0)/p.length):'—')}</div>`+
+(hist.length?`<div class="card m"><b>${t('hist')}</b>${hist.slice(-5).reverse().map(h=>`<div class="lbl mu"><span>${new Date(h.d).toLocaleDateString(loc)}</span><span>${h.c}/${h.n}</span><span>${tm(h.time)}</span><b style="color:var(--tx)">${fmt(h.p)}</b></div>`).join('')}</div>`:'')+
+`<button class="btn m" data-a="reset">${t('reset')}</button>`}
+function vSetup(){return homeBtn().replace('m"','"')+`<div class="card m"><h2>${t('setup')}</h2>`+[['sq','shufQ'],['so','shufO'],['tm','timer']].map(([k,l])=>`<label class="lbl"><span>${t(l)}</span><input type="checkbox" data-s="${k}" ${set[k]?'checked':''} style="width:22px;height:22px"></label>`).join('')+
+`<label class="lbl"><span>${t('count')} (1–${Q.length})</span><input type="number" data-s="n" min="1" max="${Q.length}" value="${Math.min(set.n,Q.length)}" style="width:90px"></label><p class="mu">${t('orig')}</p><button class="btn p" data-a="exam">${t('go')}</button></div>`}
+function vQuiz(){const x=S.l[S.i],a=S.a[x.id],fb=S.mode!=='exam',dn=fb&&a!=null,n=S.l.length;let o;
+if(x.t)o=`<input type="text" id="ti" data-i="ti" placeholder="${t('typeAns')}" value="${esc(a||'')}" ${dn?'disabled':''}>`+(fb&&!dn?`<button class="btn p" data-a="chk">${t('check')}</button>`:'');
+else o=x.o.map((p,k)=>{let c='';if(dn){if(p.id===x.c)c='ok';else if(p.id===a)c='no'}else if(a===p.id)c='sel';
+return `<button class="opt ${c}" data-a="pick" data-v="${p.id}"><i>${String.fromCharCode(65+k)}</i><span>${esc(p.tx)}</span>${c==='ok'?ic('check'):c==='no'?ic('x'):''}</button>`}).join('');
+const good=dn&&okQ(x,a);
+return `<div class="mu" style="display:flex;justify-content:space-between"><span>${t('q')} ${S.i+1} ${t('of')} ${n}</span>${S.tm?`<span id="tm">${tm(el())}</span>`:''}</div><div class="bar"><div style="width:${Object.keys(S.a).length/n*100}%"></div></div>`+
+`<div class="card"><h2 style="font-size:20px;line-height:1.4">${esc(x.q)}</h2><div class="g">${o}</div></div>`+
+(dn?`<div class="msg m ${good?'ok':'no'}">${good?t('right'):t('wrong')}${!good&&x.t?` — ${t('correct')}: ${esc(x.c)}`:''}</div>`:'')+
+(fb?(dn?`<button class="btn p m" data-a="next">${S.i<n-1?t('nextQ'):t('finish')}</button>`:'')
+:`<div class="g g2 m"><button class="btn" data-a="prev" ${S.i?'':'disabled'}>${t('back')}</button><button class="btn" data-a="next" ${S.i<n-1?'':'disabled'}>${t('next')}</button></div><div class="nv m">${S.l.map((y,k)=>`<button data-a="nav" data-v="${k}" class="${k===S.i?'cu':S.a[y.id]!=null?'an':''}">${k+1}</button>`).join('')}</div>`)+
+`<button class="btn ${fb?'':'p'} m" data-a="fin">${t('finish')}</button>`}
+function vRes(){const n=S.n,C=326.73;let off=0;
+const seg=(v,col)=>{if(!v)return'';const l=v/n*C,e=`<circle cx="70" cy="70" r="52" fill="none" stroke="${col}" stroke-width="16" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-off}"/>`;off+=l;return e};
+const pc=v=>fmt(v/n*100);
+const rows=S.r.filter(z=>U.f==='all'||z.st===U.f).map(z=>`<div class="card m"><div class="mu">${t('q')} ${z.k+1} · ${z.st==='c'?t('ok'):z.st==='w'?t('bad'):t('skip')}</div><p><b>${esc(z.x.q)}</b></p><div class="g">`+
+(z.x.t?`<div class="opt ${z.st==='c'?'ok':z.st==='w'?'no':''}">${t('yours')}: ${esc(z.a||'—')}</div><div class="opt ok">${t('correct')}: ${esc(z.x.c)}</div>`:z.x.o.map((p,j)=>`<div class="opt ${p.id===z.x.c?'ok':p.id===z.a?'no':''}"><i>${String.fromCharCode(65+j)}</i><span>${esc(p.tx)}</span></div>`).join(''))+`</div></div>`).join('');
+const sl=(col,l,v)=>`<div class="card"><span class="dot" style="background:${col}"></span>${l}<br><b>${v} ${t('of')} ${n}</b><br><span class="mu">${pc(v)}</span></div>`;
+return `<h2>${t('res')}</h2><div class="card"><svg class="dn" viewBox="0 0 140 140"><g transform="rotate(-90 70 70)"><circle cx="70" cy="70" r="52" fill="none" stroke="var(--bd)" stroke-width="16"/>${seg(S.c,'#16A34A')}${seg(S.w,'#DC2626')}${seg(S.s,'#94A3B8')}</g><text x="70" y="77" class="pt">${Math.round(S.c/n*100)}%</text></svg>`+
+`<p style="text-align:center;font-size:22px;font-weight:700;margin:8px 0">${t('result')}: ${pc(S.c)}</p><p style="text-align:center" class="mu">${t('time')}: ${tm(S.time)}</p><div class="g g3">${sl('#16A34A',t('ok'),S.c)}${sl('#DC2626',t('bad'),S.w)}${sl('#94A3B8',t('skip'),S.s)}</div></div>`+
+`<div class="ch m">${[['all','fAll'],['c','fOk'],['w','fBad'],['s','fSkip']].map(([k,l])=>`<button data-a="flt" data-v="${k}" class="${U.f===k?'on':''}">${t(l)}</button>`).join('')}</div>${rows}`+
+`<div class="g m"><button class="btn p" data-a="again">${ic('rot')}${t('again')}</button><button class="btn" data-a="errs">${ic('alert')}${t('repErr')} (${wrong.length})</button><button class="btn" data-a="go" data-v="home">${ic('home')}${t('home')}</button></div>`}
+function vAllList(){const s=U.q.toLowerCase();
+return Q.filter(x=>x.q.toLowerCase().includes(s)&&(!U.fo||favs.includes(x.id))).map(x=>{const r=!U.hide||U.open[x.id],f=favs.includes(x.id);
+return `<div class="card m"><div style="display:flex;justify-content:space-between;align-items:center"><span class="mu">№ ${Q.indexOf(x)+1}</span><button class="ib" data-a="fv" data-v="${x.id}" style="color:${f?'#EAB308':'var(--mu)'}"><svg class="ic" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${I.star}</svg></button></div><p><b>${esc(x.q)}</b></p><div class="g">`+
+(x.t?(r?`<div class="opt ok">${esc(x.c)}</div>`:''):Object.entries(x.o).map(([id,tx])=>`<div class="opt ${r&&id===x.c?'ok':''}"><i>${id.toUpperCase()}</i><span>${esc(tx)}</span>${r&&id===x.c?ic('check'):''}</div>`).join(''))+
+`</div>${U.hide?`<button class="btn m" data-a="op" data-v="${x.id}">${r?t('hide'):t('show')}</button>`:''}</div>`}).join('')||`<p class="mu">${t('empty')}</p>`}
+function vAll(){return homeBtn().replace('m"','"')+`<div class="g m"><input type="search" data-i="srch" placeholder="${t('search')}" value="${esc(U.q)}"><div class="ch"><button data-a="hall">${U.hide?t('show'):t('hide')}</button><button data-a="favf" class="${U.fo?'on':''}">${ic('star')}${t('fav')}</button></div></div><div id="lst">${vAllList()}</div>`}
+function vModal(){return M?`<div class="md"><div class="card"><p style="margin-top:0">${esc(M.msg)}</p><div class="g ${M.yes?'g2':''}">${M.yes?`<button class="btn p" data-a="my">${t('yes')}</button><button class="btn" data-a="mn">${t('no')}</button>`:`<button class="btn p" data-a="mn">${t('okb')}</button>`}</div></div></div>`:''}
+function render(){document.documentElement.lang=lang;document.documentElement.dataset.theme=theme;
+const v={home:vHome,setup:vSetup,quiz:vQuiz,res:vRes,all:vAll}[S.scr]();$('#app').innerHTML=hd()+v+vModal()}
+function act(a,v){switch(a){
+case'theme':theme=theme==='dark'?'light':'dark';sv('se_theme',theme);break;
+case'lang':lang=v;sv('se_lang',lang);break;
+case'go':S={scr:v};break;
+case'exam':set.n=Math.min(Math.max(1,+set.n||Q.length),Q.length);sv('se_set',set);return begin('exam',ids(),set);
+case'learn':return begin('learn',ids(),Object.assign({},set,{n:0}));
+case'errs':if(!wrong.length){M={msg:t('noErr')};break}return begin('errors',wrong.slice(),Object.assign({},set,{n:0}));
+case'again':if(S.mode==='errors'){if(!wrong.length){M={msg:t('noErr')};break}return begin('errors',wrong.slice(),S.opt)}return begin(S.mode,ids(),S.opt);
+case'pick':{const x=S.l[S.i];if(S.mode==='exam'){if(S.a[x.id]===v)delete S.a[x.id];else S.a[x.id]=v}else{if(S.a[x.id]!=null)return;S.a[x.id]=v;fbk(x,v)}save();break}
+case'chk':{const x=S.l[S.i],val=$('#ti').value.trim();if(!val)return;S.a[x.id]=val;fbk(x,val);save();break}
+case'prev':S.i--;save();break;
+case'next':if(S.i<S.l.length-1){S.i++;save()}else return doFinish();break;
+case'nav':S.i=+v;save();break;
+case'fin':{const u=S.l.filter(x=>S.a[x.id]==null||S.a[x.id]==='').length;if(u){M={msg:t('unans').replace('{n}',u),yes:doFinish}}else return doFinish();break}
+case'flt':U.f=v;break;
+case'resume':{const s=ls('se_sess',null);if(s){S=Object.assign(s,{t0:Date.now(),scr:'quiz'})}break}
+case'drop':rm('se_sess');break;
+case'reset':M={msg:t('resetQ'),yes:()=>{hist=[];wrong=[];sv('se_hist',hist);sv('se_wrong',wrong);rm('se_sess')}};break;
+case'my':{const f=M.yes;M=null;f();return render()}
+case'mn':M=null;break;
+case'hall':U.hide=!U.hide;U.open={};break;
+case'op':U.open[v]=!U.open[v];break;
+case'favf':U.fo=!U.fo;break;
+case'fv':{const id=idOf(v);favs=favs.includes(id)?favs.filter(i=>i!==id):favs.concat(id);sv('se_fav',favs);break}
+}render()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b.dataset.v)});
+document.addEventListener('change',e=>{const k=e.target.dataset.s;if(!k)return;set[k]=e.target.type==='checkbox'?e.target.checked:+e.target.value;sv('se_set',set)});
+document.addEventListener('input',e=>{const d=e.target.dataset;
+if(d.s==='n'){set.n=+e.target.value;sv('se_set',set)}
+else if(d.i==='srch'){U.q=e.target.value;$('#lst').innerHTML=vAllList()}
+else if(d.i==='ti'&&S.mode==='exam'){const x=S.l[S.i],v=e.target.value;if(v.trim())S.a[x.id]=v;else delete S.a[x.id];save()}});
+setInterval(()=>{const e=$('#tm');if(e&&S.scr==='quiz')e.textContent=tm(el())},1000);
+render();
+</script>
+</body>
+</html>

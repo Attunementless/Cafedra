@@ -64,10 +64,10 @@ const Q=[
 {id:8,q:"Completul de dozimetre individuale DP-22B este destinat pentru:",o:{a:"Depistarea contaminării terenului cu radiații beta și gama și aprecierea puterii dozei de radiații gama.",b:"Măsurarea dozei de iradiere a personalului.",c:"Depistarea și determinarea nivelului de radiație în teren."},c:"b"},
 {id:12,q:"Masa transportorului amfibiu PTS este:",t:1,c:"1,7 t",acc:["1,7","1.7","1,7 t","1.7 t","1700 kg"]},
 {id:13,q:"Care este masa calupului de trotil de buraj?",o:{a:"200 g",b:"75 g",c:"600 g"},c:"b"},
-{id:14,q:"Indicați armamentul individual al membrilor grupei:",type:"match",image:"assets/question-14.jpg",imageAlt:"Schema organizării grupei și simbolurile membrilor acesteia.",choices:{akpm:"Pistol-mitralieră (AK-74) + pistol (PM)",compact:"Pistol-mitralieră (AK-74 / AKS-74U)",ak:"Pistol-mitralieră (AK-74)",gp:"Pistol-mitralieră (AK-74) (+ GP-25)",mg:"Pușcă-mitralieră (RPK-74) / mitralieră (PKM)",svd:"Pușcă cu lunetă (SVD) + pistol (PM)",ag:"Aruncător de grenade antitanc (AG-7) + pistol / AK-74"},rows:[
+{id:14,q:"Indicați armamentul individual al membrilor grupei:",type:"match",image:"assets/question-14.jpg",imageAlt:"Schema organizării grupei și simbolurile membrilor acesteia.",choices:{akpm:"Pistol-mitralieră (AKM) + pistol (PM)",ak:"Pistol-mitralieră (AKM)",gp:"Pistol-mitralieră (AKM) (+ GP-25)",mg:"Pușcă-mitralieră (RPK-74) / mitralieră (PKM)",svd:"Pușcă cu lunetă (SVD)",ag:"Aruncător de grenade antitanc (AG-7) + AKM"},rows:[
 {id:"1",role:"Comandant de grupă",answer:"akpm"},
-{id:"2",role:"Mecanic-conductor (TAB)",answer:"compact"},
-{id:"3",role:"Ochitor-operator (TAB)",answer:"compact"},
+{id:"2",role:"Mecanic-conductor (TAB)",answer:"ak"},
+{id:"3",role:"Ochitor-operator (TAB)",answer:"ak"},
 {id:"4",role:"Pușcaș (pușcaș-sanitar)",answer:"ak"},
 {id:"5",role:"Comandant al echipei antipersonal",answer:"gp"},
 {id:"6",role:"Mitralior",answer:"mg"},
@@ -117,7 +117,8 @@ function restoreSession(s){
 const a={};Object.entries(s.a||{}).forEach(([id,v])=>{a[id==='extra_1'?2:id]=v});
 const l=(s.l||[]).map(old=>{const x=prep([currentId(old.id)],false,false,0)[0];if(!x)return null;
 if(x.o.length&&Array.isArray(old.o)){const order=old.o.map(p=>p.id);x.o.sort((p,q)=>order.indexOf(p.id)-order.indexOf(q.id))}return x}).filter(Boolean);
-if(!l.length)return null;return {...s,l,a,d:s.d||{},i:Math.min(Math.max(0,s.i||0),l.length-1),t0:Date.now(),scr:'quiz'};
+const d={...(s.d||{})};for(const saved of [a,d])if(saved[14])saved[14]=Object.fromEntries(Object.entries(saved[14]).map(([id,value])=>[id,value==='compact'?'ak':value]));
+if(!l.length)return null;return {...s,l,a,d,i:Math.min(Math.max(0,s.i||0),l.length-1),t0:Date.now(),scr:'quiz'};
 }
 function begin(mode,list,opt){const l=prep(list,opt.sq,opt.so,mode==='exam'?Math.min(Math.max(1,+opt.n||Q.length),Q.length):0);if(!l.length)return;
 S={scr:'quiz',mode,l,i:0,a:{},d:{},el:0,t0:Date.now(),tm:mode==='exam'&&!!opt.tm,opt};U.f='all';save();render()}

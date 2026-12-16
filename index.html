@@ -49,6 +49,10 @@ input[type=text],input[type=number],input[type=search],select{font:inherit;paddi
 .match-row{display:grid;gap:8px;min-width:0;padding:12px;border:1px solid var(--bd);border-radius:12px}
 .match-row.ok{border-color:var(--ok);background:var(--okb)}.match-row.no{border-color:var(--no);background:var(--nob)}
 .match-row p{margin:0;overflow-wrap:anywhere}.match-row select{font-size:16px}.match-label{font-weight:600}
+.diagram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;min-width:0}
+.diagram-grid .match-row{align-content:start;padding:9px}
+.diagram-grid img{display:block;width:100%;max-width:330px;margin:auto;aspect-ratio:1.65;object-fit:contain;border-radius:7px;background:white}
+.diagram-grid select{padding:10px 6px}
 .ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{padding:8px 12px;display:flex;gap:6px;align-items:center}
 .md{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:9}
 .md .card{max-width:380px;width:100%}
@@ -103,12 +107,21 @@ const Q=[
 {id:"S7",q:"Care sunt dimensiunile completului de mascare MKT-T?",o:{a:"6 × 12 m",b:"12 × 24 m",c:"12 × 18 m"},c:"c"},
 {id:"S8",q:"În ce constă marșul pe jos?",o:{a:"În deplasarea individuală a militarilor, fără o formație stabilită",b:"În deplasarea organizată a militarilor pe jos",c:"În transportul organizat al militarilor cu autovehicule"},c:"b"},
 {id:"S9",q:"Care sunt formele de bază ale luptei armate?",o:{a:"Ofensiva și apărarea",b:"Marșul și staționarea",c:"Observarea și orientarea"},c:"a"},
-{id:"S10",q:"Care dintre imaginile de mai jos reprezintă indicatorul standard pentru marcarea culoarelor în câmpurile de mine?",pictureOptions:true,o:{a:"assets/s10-a.png",b:"assets/s10-b.png",c:"assets/s10-c.png"},c:"a"}
+{id:"S10",q:"Care dintre imaginile de mai jos reprezintă indicatorul standard pentru marcarea culoarelor în câmpurile de mine?",pictureOptions:true,o:{a:"assets/s10-a.png",b:"assets/s10-b.png",c:"assets/s10-c.png"},c:"a"},
+{id:"S11",q:"Ce tip de pluton reprezintă fiecare semn convențional?",type:"match",diagrams:true,
+choices:{geniu:"Geniu",infanterie:"Infanterie",pionieri:"Pionieri"},
+rows:[
+{id:"A",image:"assets/s11-a.png",answer:"geniu"},
+{id:"B",image:"assets/s11-b.png",answer:"pionieri"},
+{id:"C",image:"assets/s11-c.png",answer:"infanterie"}
+]}
 ];
 const T={ru:{start:'Начать экзамен',learn:'Режим обучения',errs:'Работа над ошибками',all:'Все вопросы и ответы',total:'Всего вопросов',tests:'Пройдено тестов',best:'Лучший результат',last:'Последний результат',avg:'Средний результат',setup:'Настройки',shufQ:'Перемешивать вопросы',shufO:'Перемешивать варианты ответов',timer:'Таймер',count:'Количество вопросов',go:'Начать',back:'Назад',next:'Далее',q:'Вопрос',of:'из',finish:'Завершить экзамен',nextQ:'Следующий вопрос',right:'Правильно!',wrong:'Неправильно',ok:'Правильно',bad:'Неправильно',skip:'Пропущено',res:'Результаты',result:'Результат',time:'Время',yours:'Ваш ответ',correct:'Правильный ответ',fAll:'Все',fOk:'Только правильные',fBad:'Только неправильные',fSkip:'Пропущенные',again:'Пройти экзамен заново',repErr:'Повторить ошибки',home:'На главную',noErr:'Отлично! Все ошибки исправлены',search:'Поиск по тексту вопроса',hide:'Скрыть ответы',show:'Показать ответы',fav:'Избранное',hist:'История',reset:'Сбросить статистику',yes:'Да',no:'Отмена',okb:'ОК',resume:'Есть незавершённый тест. Продолжить?',cont:'Продолжить',drop:'Отменить',unans:'Вопросов без ответа: {n}. Завершить?',resetQ:'Удалить всю статистику и историю результатов?',typeAns:'Введите ответ',check:'Проверить',empty:'Ничего не найдено',orig:'Без перемешивания вопросы идут в исходном порядке'},
 ro:{start:'Începe examenul',learn:'Modul de învățare',errs:'Corectarea greșelilor',all:'Toate întrebările și răspunsurile',total:'Număr total de întrebări',tests:'Teste susținute',best:'Cel mai bun rezultat',last:'Ultimul rezultat',avg:'Rezultat mediu',setup:'Setări',shufQ:'Amestecă întrebările',shufO:'Amestecă variantele de răspuns',timer:'Cronometru',count:'Numărul de întrebări',go:'Începe',back:'Înapoi',next:'Înainte',q:'Întrebarea',of:'din',finish:'Finalizează examenul',nextQ:'Următoarea întrebare',right:'Corect!',wrong:'Incorect',ok:'Corect',bad:'Incorect',skip:'Omise',res:'Rezultate',result:'Rezultat',time:'Timp',yours:'Răspunsul tău',correct:'Răspuns corect',fAll:'Toate',fOk:'Doar corecte',fBad:'Doar incorecte',fSkip:'Omise',again:'Repetă examenul',repErr:'Repetă greșelile',home:'Pagina principală',noErr:'Excelent! Toate greșelile sunt corectate',search:'Caută în textul întrebării',hide:'Ascunde răspunsurile',show:'Arată răspunsurile',fav:'Favorite',hist:'Istoric',reset:'Resetează statisticile',yes:'Da',no:'Anulează',okb:'OK',resume:'Ai un test neterminat. Continui?',cont:'Continuă',drop:'Renunță',unans:'Întrebări fără răspuns: {n}. Finalizezi?',resetQ:'Ștergi toate statisticile și istoricul rezultatelor?',typeAns:'Introdu răspunsul',check:'Verifică',empty:'Nimic găsit',orig:'Dacă dezactivezi amestecarea întrebărilor, acestea apar în ordinea inițială.'}};
 const I={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',check:'<path d="M20 6 9 17l-5-5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',play:'<path d="m6 3 14 9-14 9z"/>',book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>',rot:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>'};
 const $=s=>document.querySelector(s);
+Object.assign(T.ru,{diagramHint:'Выберите название взвода для каждого знака. Чтобы получить балл, нужно правильно выбрать все три названия.',diagramChoice:'Выберите тип',diagramLabel:'Знак'});
+Object.assign(T.ro,{diagramHint:'Alege tipul de pluton pentru fiecare semn. Primești un punct dacă toate cele trei răspunsuri sunt corecte.',diagramChoice:'Alege tipul',diagramLabel:'Semnul'});
 Object.assign(T.ru,{matchHint:'Выберите вооружение для каждой должности из таблицы. Варианты могут повторяться. Вопрос засчитывается, если верны все 9 ответов.',choose:'Выберите вооружение',imageAlt:'Схема организации группы и условные обозначения её участников.',openImage:'Открыть изображение в полном размере',sourceQ:'Номер в исходном списке'});
 Object.assign(T.ro,{matchHint:'Alege armamentul pentru fiecare funcție din tabel. Variantele se pot repeta. Întrebarea se punctează dacă toate cele 9 răspunsuri sunt corecte.',choose:'Alege armamentul',imageAlt:'Schema organizării grupei și simbolurile membrilor acesteia.',openImage:'Deschide imaginea la dimensiunea originală',sourceQ:'Numărul din lista originală'});
 const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
@@ -176,8 +189,28 @@ const [left,top,width,height]=x.frame;
 return `<div class="symbol" style="aspect-ratio:${width}/${height}"><img src="${esc(x.image)}" alt="${esc(x.alt[lang])}" width="1280" height="220" style="width:${128000/width}%;left:${-100*left/width}%;top:${-100*top/height}%"></div>`;
 }
 return `<a href="${esc(x.image)}" target="_blank" rel="noopener" aria-label="${t('openImage')}"><img class="question-image" src="${esc(x.image)}" alt="${t('imageAlt')}" width="1280" height="483"></a>`}
-function matchReview(x,a,showYours){return x.rows.map(r=>{const good=a&&a[r.id]===r.answer;return `<div class="match-row ${showYours?(good?'ok':'no'):''}"><p class="match-label">${r.id}. ${esc(r.role)}</p>${showYours?`<p>${good?'✓':'✗'} ${t('yours')}: ${esc(x.choices[a&&a[r.id]]||'—')}</p>`:''}<p>${t('correct')}: ${esc(x.choices[r.answer])}</p></div>`}).join('')}
-function matchInputs(x,a,fb){return `<p class="mu">${t('matchHint')}</p>`+x.rows.map(r=>`<label class="match-row"><span class="match-label">${r.id}. ${esc(r.role)}</span><select data-match="${r.id}" aria-label="${esc(r.role)}"><option value="">${t('choose')}</option>${Object.entries(x.choices).map(([id,tx])=>`<option value="${id}" ${a&&a[r.id]===id?'selected':''}>${esc(tx)}</option>`).join('')}</select><p class="mu" id="match-value-${r.id}" aria-live="polite">${esc(x.choices[a&&a[r.id]]||'')}</p></label>`).join('')+(fb?`<button class="btn p" data-a="chkmatch" ${answered(x,a)?'':'disabled'}>${t('check')}</button>`:'')}
+function diagramRows(x,a,mode){
+const cards=x.rows.map(row=>{
+  const label=t('diagramLabel')+' '+row.id, value=a?.[row.id];
+  const good=value===row.answer;
+  const image=`<img src="${esc(row.image)}" alt="${label}">`;
+  if(mode==='input'){
+    const options=Object.entries(x.choices).map(([id,tx])=>`<option value="${id}" ${value===id?'selected':''}>${esc(tx)}</option>`).join('');
+    return `<label class="match-row">${image}<select data-match="${row.id}" aria-label="${label}"><option value="">${t('diagramChoice')}</option>${options}</select></label>`;
+  }
+  const feedback=mode==='review'?`<p>${good?'✓':'✗'} ${t('yours')}: ${esc(x.choices[value]||'—')}</p>`:'';
+  const key=mode==='hidden'||(mode==='review'&&good)?'':`<p><b>${row.id} — ${esc(x.choices[row.answer])}</b></p>`;
+  return `<div class="match-row ${mode==='review'?(good?'ok':'no'):''}">${image}${feedback}${key}</div>`;
+});
+return `<div class="diagram-grid">${cards.join('')}</div>`;
+}
+function matchReview(x,a,showYours){
+if(x.diagrams)return diagramRows(x,a,showYours?'review':'key');
+return x.rows.map(r=>{const good=a&&a[r.id]===r.answer;return `<div class="match-row ${showYours?(good?'ok':'no'):''}"><p class="match-label">${r.id}. ${esc(r.role)}</p>${showYours?`<p>${good?'✓':'✗'} ${t('yours')}: ${esc(x.choices[a&&a[r.id]]||'—')}</p>`:''}<p>${t('correct')}: ${esc(x.choices[r.answer])}</p></div>`}).join('')}
+function matchInputs(x,a,fb){
+const fields=x.diagrams?`<p class="mu">${t("diagramHint")}</p>`+diagramRows(x,a,'input'):
+`<p class="mu">${t('matchHint')}</p>`+x.rows.map(r=>`<label class="match-row"><span class="match-label">${r.id}. ${esc(r.role)}</span><select data-match="${r.id}" aria-label="${esc(r.role)}"><option value="">${t('choose')}</option>${Object.entries(x.choices).map(([id,tx])=>`<option value="${id}" ${a&&a[r.id]===id?'selected':''}>${esc(tx)}</option>`).join('')}</select><p class="mu" id="match-value-${r.id}" aria-live="polite">${esc(x.choices[a&&a[r.id]]||'')}</p></label>`).join('');
+return fields+(fb?`<button class="btn p" data-a="chkmatch" ${answered(x,a)?'':'disabled'}>${t('check')}</button>`:'')}
 function vQuiz(){const x=S.l[S.i],a=S.a[x.id],fb=S.mode!=='exam',dn=fb&&answered(x,a),n=S.l.length;let o;
 if(x.type==='match')o=dn?matchReview(x,a,true):matchInputs(x,fb?(S.d||{})[x.id]:a,fb);
 else if(x.t)o=`<input type="text" id="ti" data-i="ti" placeholder="${t('typeAns')}" value="${esc(a||'')}" ${dn?'disabled':''}>`+(fb&&!dn?`<button class="btn p" data-a="chk">${t('check')}</button>`:'');
@@ -204,7 +237,7 @@ function vAllList(){const s=searchText(U.q).replace(/^№\s*/,'');
 const byNumber=Q.some(x=>searchText(x.id)===s);
 return Q.filter(x=>(byNumber?searchText(x.id)===s:searchText(x.q).includes(s))&&(!U.fo||favs.includes(x.id))).map(x=>{const r=!U.hide||U.open[x.id],f=favs.includes(x.id);
 return `<div class="card m"><div style="display:flex;justify-content:space-between;align-items:center"><span class="mu">№ ${x.id}</span><button class="ib" data-a="fv" data-v="${x.id}" style="color:${f?'#EAB308':'var(--mu)'}"><svg class="ic" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${I.star}</svg></button></div><p><b>${esc(x.q)}</b></p>${questionImage(x)}<div class="g">`+
-(x.type==='match'?(r?matchReview(x,null,false):''):x.t?(r?`<div class="opt ok">${esc(x.c)}</div>`:''):Object.entries(x.o).map(([id,tx])=>`<div class="opt ${r&&id===x.c?'ok':''}">${optionContent(x,tx,id.toUpperCase())}${r&&id===x.c?ic('check'):''}</div>`).join(''))+
+(x.type==='match'?(r?matchReview(x,null,false):x.diagrams?diagramRows(x,null,'hidden'):''):x.t?(r?`<div class="opt ok">${esc(x.c)}</div>`:''):Object.entries(x.o).map(([id,tx])=>`<div class="opt ${r&&id===x.c?'ok':''}">${optionContent(x,tx,id.toUpperCase())}${r&&id===x.c?ic('check'):''}</div>`).join(''))+
 `</div>${U.hide?`<button class="btn m" data-a="op" data-v="${x.id}">${r?t('hide'):t('show')}</button>`:''}</div>`}).join('')||`<p class="mu">${t('empty')}</p>`}
 function vAll(){return homeBtn().replace('m"','"')+`<div class="g m"><input type="search" data-i="srch" placeholder="${t('search')}" value="${esc(U.q)}"><div class="ch"><button data-a="hall">${U.hide?t('show'):t('hide')}</button><button data-a="favf" class="${U.fo?'on':''}">${ic('star')}${t('fav')}</button></div></div><div id="lst">${vAllList()}</div>`}
 function vModal(){return M?`<div class="md"><div class="card"><p style="margin-top:0">${esc(M.msg)}</p><div class="g ${M.yes?'g2':''}">${M.yes?`<button class="btn p" data-a="my">${t('yes')}</button><button class="btn" data-a="mn">${t('no')}</button>`:`<button class="btn p" data-a="mn">${t('okb')}</button>`}</div></div></div>`:''}

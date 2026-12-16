@@ -41,6 +41,11 @@ input[type=text],input[type=number],input[type=search],select{font:inherit;paddi
 .question-image{display:block;width:100%;height:auto;border-radius:10px;background:#fff;margin-bottom:14px}
 .symbol{display:block;position:relative;overflow:hidden;margin:0 auto 16px;width:100%;max-width:420px;border-radius:10px;background:#fff}
 .symbol img{position:absolute;max-width:none;height:auto}
+.opt:has(>.choice-image){position:relative;justify-content:center;align-items:center;min-width:0;padding:7px}
+.choice-image{display:block;width:100%;max-width:290px;aspect-ratio:1.42;object-fit:contain;border-radius:8px;background:white}
+.opt:has(>.choice-image) .ic{position:absolute;right:10px;top:10px;background:var(--cd);border-radius:50%;padding:3px;width:26px;height:26px}
+.opt.ok:has(>.choice-image) .ic{color:var(--ok)}.opt.no:has(>.choice-image) .ic{color:var(--no)}
+@media(min-width:640px){.g:has(>.opt>.choice-image){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
 .match-row{display:grid;gap:8px;min-width:0;padding:12px;border:1px solid var(--bd);border-radius:12px}
 .match-row.ok{border-color:var(--ok);background:var(--okb)}.match-row.no{border-color:var(--no);background:var(--nob)}
 .match-row p{margin:0;overflow-wrap:anywhere}.match-row select{font-size:16px}.match-label{font-weight:600}
@@ -97,7 +102,8 @@ const Q=[
 {id:"S6",q:"Cum se clasifică barajele genistice după natura lor?",o:{a:"Explozive, neexplozive și combinate",b:"Naturale, artificiale și mixte",c:"Permanente, temporare și provizorii"},c:"a"},
 {id:"S7",q:"Care sunt dimensiunile completului de mascare MKT-T?",o:{a:"6 × 12 m",b:"12 × 24 m",c:"12 × 18 m"},c:"c"},
 {id:"S8",q:"În ce constă marșul pe jos?",o:{a:"În deplasarea individuală a militarilor, fără o formație stabilită",b:"În deplasarea organizată a militarilor pe jos",c:"În transportul organizat al militarilor cu autovehicule"},c:"b"},
-{id:"S9",q:"Care sunt formele de bază ale luptei armate?",o:{a:"Ofensiva și apărarea",b:"Marșul și staționarea",c:"Observarea și orientarea"},c:"a"}
+{id:"S9",q:"Care sunt formele de bază ale luptei armate?",o:{a:"Ofensiva și apărarea",b:"Marșul și staționarea",c:"Observarea și orientarea"},c:"a"},
+{id:"S10",q:"Care dintre imaginile de mai jos reprezintă indicatorul standard pentru marcarea culoarelor în câmpurile de mine?",pictureOptions:true,o:{a:"assets/s10-a.png",b:"assets/s10-b.png",c:"assets/s10-c.png"},c:"a"}
 ];
 const T={ru:{start:'Начать экзамен',learn:'Режим обучения',errs:'Работа над ошибками',all:'Все вопросы и ответы',total:'Всего вопросов',tests:'Пройдено тестов',best:'Лучший результат',last:'Последний результат',avg:'Средний результат',setup:'Настройки',shufQ:'Перемешивать вопросы',shufO:'Перемешивать варианты ответов',timer:'Таймер',count:'Количество вопросов',go:'Начать',back:'Назад',next:'Далее',q:'Вопрос',of:'из',finish:'Завершить экзамен',nextQ:'Следующий вопрос',right:'Правильно!',wrong:'Неправильно',ok:'Правильно',bad:'Неправильно',skip:'Пропущено',res:'Результаты',result:'Результат',time:'Время',yours:'Ваш ответ',correct:'Правильный ответ',fAll:'Все',fOk:'Только правильные',fBad:'Только неправильные',fSkip:'Пропущенные',again:'Пройти экзамен заново',repErr:'Повторить ошибки',home:'На главную',noErr:'Отлично! Все ошибки исправлены',search:'Поиск по тексту вопроса',hide:'Скрыть ответы',show:'Показать ответы',fav:'Избранное',hist:'История',reset:'Сбросить статистику',yes:'Да',no:'Отмена',okb:'ОК',resume:'Есть незавершённый тест. Продолжить?',cont:'Продолжить',drop:'Отменить',unans:'Вопросов без ответа: {n}. Завершить?',resetQ:'Удалить всю статистику и историю результатов?',typeAns:'Введите ответ',check:'Проверить',empty:'Ничего не найдено',orig:'Без перемешивания вопросы идут в исходном порядке'},
 ro:{start:'Începe examenul',learn:'Modul de învățare',errs:'Corectarea greșelilor',all:'Toate întrebările și răspunsurile',total:'Număr total de întrebări',tests:'Teste susținute',best:'Cel mai bun rezultat',last:'Ultimul rezultat',avg:'Rezultat mediu',setup:'Setări',shufQ:'Amestecă întrebările',shufO:'Amestecă variantele de răspuns',timer:'Cronometru',count:'Numărul de întrebări',go:'Începe',back:'Înapoi',next:'Înainte',q:'Întrebarea',of:'din',finish:'Finalizează examenul',nextQ:'Următoarea întrebare',right:'Corect!',wrong:'Incorect',ok:'Corect',bad:'Incorect',skip:'Omise',res:'Rezultate',result:'Rezultat',time:'Timp',yours:'Răspunsul tău',correct:'Răspuns corect',fAll:'Toate',fOk:'Doar corecte',fBad:'Doar incorecte',fSkip:'Omise',again:'Repetă examenul',repErr:'Repetă greșelile',home:'Pagina principală',noErr:'Excelent! Toate greșelile sunt corectate',search:'Caută în textul întrebării',hide:'Ascunde răspunsurile',show:'Arată răspunsurile',fav:'Favorite',hist:'Istoric',reset:'Resetează statisticile',yes:'Da',no:'Anulează',okb:'OK',resume:'Ai un test neterminat. Continui?',cont:'Continuă',drop:'Renunță',unans:'Întrebări fără răspuns: {n}. Finalizezi?',resetQ:'Ștergi toate statisticile și istoricul rezultatelor?',typeAns:'Introdu răspunsul',check:'Verifică',empty:'Nimic găsit',orig:'Dacă dezactivezi amestecarea întrebărilor, acestea apar în ordinea inițială.'}};
@@ -131,7 +137,7 @@ const okQ=(x,a)=>answered(x,a)&&(x.type==='match'?x.rows.every(r=>a[r.id]===r.an
 const el=()=>S.el+(Date.now()-S.t0)/1000;
 const idOf=v=>Q.find(q=>String(q.id)===v).id;
 function prep(list,sq,so,n){let l=Q.filter(x=>list.includes(x.id));if(sq)l=shuf(l);if(n)l=l.slice(0,n);
-return l.map(x=>({...x,o:x.t||x.type==='match'?[]:(so?shuf:v=>v)(Object.entries(x.o).map(([id,tx])=>({id,tx})))}))}
+return l.map(x=>({...x,o:x.t||x.type==='match'?[]:(so&&!x.pictureOptions?shuf:v=>v)(Object.entries(x.o).map(([id,tx])=>({id,tx})))}))}
 function restoreSession(s){
 const a={};Object.entries(s.a||{}).forEach(([id,v])=>{a[id==='extra_1'?2:id]=v});
 const l=(s.l||[]).map(old=>{const x=prep([currentId(old.id)],false,false,0)[0];if(!x)return null;
@@ -158,6 +164,10 @@ return (sess?`<div class="card" style="margin-bottom:16px"><p style="margin-top:
 `<button class="btn m" data-a="reset">${t('reset')}</button>`}
 function vSetup(){return homeBtn().replace('m"','"')+`<div class="card m"><h2>${t('setup')}</h2>`+[['sq','shufQ'],['so','shufO'],['tm','timer']].map(([k,l])=>`<label class="lbl"><span>${t(l)}</span><input type="checkbox" data-s="${k}" ${set[k]?'checked':''} style="width:22px;height:22px"></label>`).join('')+
 `<label class="lbl"><span>${t('count')} (1–${Q.length})</span><input type="number" data-s="n" min="1" max="${Q.length}" value="${Math.min(set.n,Q.length)}" style="width:90px"></label><p class="mu">${t('orig')}</p><button class="btn p" data-a="exam">${t('go')}</button></div>`}
+function optionContent(x,tx,letter){
+if(!x.pictureOptions)return `<i>${letter}</i><span>${esc(tx)}</span>`;
+return `<img class="choice-image" src="${esc(tx)}" alt="${lang==='ro'?'Varianta':'Вариант'} ${letter}">`;
+}
 function questionImage(x){
 if(!x.image)return '';
 // Keep the original slides intact and show only the diagram, without the printed answer order.
@@ -172,7 +182,7 @@ function vQuiz(){const x=S.l[S.i],a=S.a[x.id],fb=S.mode!=='exam',dn=fb&&answered
 if(x.type==='match')o=dn?matchReview(x,a,true):matchInputs(x,fb?(S.d||{})[x.id]:a,fb);
 else if(x.t)o=`<input type="text" id="ti" data-i="ti" placeholder="${t('typeAns')}" value="${esc(a||'')}" ${dn?'disabled':''}>`+(fb&&!dn?`<button class="btn p" data-a="chk">${t('check')}</button>`:'');
 else o=x.o.map((p,k)=>{let c='';if(dn){if(p.id===x.c)c='ok';else if(p.id===a)c='no'}else if(a===p.id)c='sel';
-return `<button class="opt ${c}" data-a="pick" data-v="${p.id}"><i>${String.fromCharCode(65+k)}</i><span>${esc(p.tx)}</span>${c==='ok'?ic('check'):c==='no'?ic('x'):''}</button>`}).join('');
+return `<button class="opt ${c}" data-a="pick" data-v="${p.id}" aria-pressed="${a===p.id}">${optionContent(x,p.tx,String.fromCharCode(65+k))}${c==='ok'?ic('check'):c==='no'?ic('x'):''}</button>`}).join('');
 const good=dn&&okQ(x,a);
 return `<div class="mu" style="display:flex;justify-content:space-between"><span>${t('q')} ${S.i+1} ${t('of')} ${n}</span>${S.tm?`<span id="tm">${tm(el())}</span>`:''}</div><div class="bar"><div id="progress" style="width:${S.l.filter(y=>answered(y,S.a[y.id])).length/n*100}%"></div></div>`+
 `<div class="card"><div class="mu">${questionLabel(x)}</div><h2 style="font-size:20px;line-height:1.4">${esc(x.q)}</h2>${questionImage(x)}<div class="g">${o}</div></div>`+
@@ -184,7 +194,7 @@ function vRes(){const n=S.n,C=326.73;let off=0;
 const seg=(v,col)=>{if(!v)return'';const l=v/n*C,e=`<circle cx="70" cy="70" r="52" fill="none" stroke="${col}" stroke-width="16" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-off}"/>`;off+=l;return e};
 const pc=v=>fmt(v/n*100);
 const rows=S.r.filter(z=>U.f==='all'||z.st===U.f).map(z=>`<div class="card m"><div class="mu">${t('q')} ${z.k+1} · ${z.st==='c'?t('ok'):z.st==='w'?t('bad'):t('skip')} · ${questionLabel(z.x)}</div><p><b>${esc(z.x.q)}</b></p>${questionImage(z.x)}<div class="g">`+
-(z.x.type==='match'?matchReview(z.x,z.a,true):z.x.t?`<div class="opt ${z.st==='c'?'ok':z.st==='w'?'no':''}">${t('yours')}: ${esc(z.a||'—')}</div><div class="opt ok">${t('correct')}: ${esc(z.x.c)}</div>`:z.x.o.map((p,j)=>`<div class="opt ${p.id===z.x.c?'ok':p.id===z.a?'no':''}"><i>${String.fromCharCode(65+j)}</i><span>${esc(p.tx)}</span></div>`).join(''))+`</div></div>`).join('');
+(z.x.type==='match'?matchReview(z.x,z.a,true):z.x.t?`<div class="opt ${z.st==='c'?'ok':z.st==='w'?'no':''}">${t('yours')}: ${esc(z.a||'—')}</div><div class="opt ok">${t('correct')}: ${esc(z.x.c)}</div>`:z.x.o.map((p,j)=>`<div class="opt ${p.id===z.x.c?'ok':p.id===z.a?'no':''}">${optionContent(z.x,p.tx,String.fromCharCode(65+j))}${z.x.pictureOptions?(p.id===z.x.c?ic('check'):p.id===z.a?ic('x'):''):''}</div>`).join(''))+`</div></div>`).join('');
 const sl=(col,l,v)=>`<div class="card"><span class="dot" style="background:${col}"></span>${l}<br><b>${v} ${t('of')} ${n}</b><br><span class="mu">${pc(v)}</span></div>`;
 return `<h2>${t('res')}</h2><div class="card"><svg class="dn" viewBox="0 0 140 140"><g transform="rotate(-90 70 70)"><circle cx="70" cy="70" r="52" fill="none" stroke="var(--bd)" stroke-width="16"/>${seg(S.c,'#16A34A')}${seg(S.w,'#DC2626')}${seg(S.s,'#94A3B8')}</g><text x="70" y="77" class="pt">${Math.round(S.c/n*100)}%</text></svg>`+
 `<p style="text-align:center;font-size:22px;font-weight:700;margin:8px 0">${t('result')}: ${pc(S.c)}</p><p style="text-align:center" class="mu">${t('time')}: ${tm(S.time)}</p><div class="g g3">${sl('#16A34A',t('ok'),S.c)}${sl('#DC2626',t('bad'),S.w)}${sl('#94A3B8',t('skip'),S.s)}</div></div>`+
@@ -194,7 +204,7 @@ function vAllList(){const s=searchText(U.q).replace(/^№\s*/,'');
 const byNumber=Q.some(x=>searchText(x.id)===s);
 return Q.filter(x=>(byNumber?searchText(x.id)===s:searchText(x.q).includes(s))&&(!U.fo||favs.includes(x.id))).map(x=>{const r=!U.hide||U.open[x.id],f=favs.includes(x.id);
 return `<div class="card m"><div style="display:flex;justify-content:space-between;align-items:center"><span class="mu">№ ${x.id}</span><button class="ib" data-a="fv" data-v="${x.id}" style="color:${f?'#EAB308':'var(--mu)'}"><svg class="ic" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${I.star}</svg></button></div><p><b>${esc(x.q)}</b></p>${questionImage(x)}<div class="g">`+
-(x.type==='match'?(r?matchReview(x,null,false):''):x.t?(r?`<div class="opt ok">${esc(x.c)}</div>`:''):Object.entries(x.o).map(([id,tx])=>`<div class="opt ${r&&id===x.c?'ok':''}"><i>${id.toUpperCase()}</i><span>${esc(tx)}</span>${r&&id===x.c?ic('check'):''}</div>`).join(''))+
+(x.type==='match'?(r?matchReview(x,null,false):''):x.t?(r?`<div class="opt ok">${esc(x.c)}</div>`:''):Object.entries(x.o).map(([id,tx])=>`<div class="opt ${r&&id===x.c?'ok':''}">${optionContent(x,tx,id.toUpperCase())}${r&&id===x.c?ic('check'):''}</div>`).join(''))+
 `</div>${U.hide?`<button class="btn m" data-a="op" data-v="${x.id}">${r?t('hide'):t('show')}</button>`:''}</div>`}).join('')||`<p class="mu">${t('empty')}</p>`}
 function vAll(){return homeBtn().replace('m"','"')+`<div class="g m"><input type="search" data-i="srch" placeholder="${t('search')}" value="${esc(U.q)}"><div class="ch"><button data-a="hall">${U.hide?t('show'):t('hide')}</button><button data-a="favf" class="${U.fo?'on':''}">${ic('star')}${t('fav')}</button></div></div><div id="lst">${vAllList()}</div>`}
 function vModal(){return M?`<div class="md"><div class="card"><p style="margin-top:0">${esc(M.msg)}</p><div class="g ${M.yes?'g2':''}">${M.yes?`<button class="btn p" data-a="my">${t('yes')}</button><button class="btn" data-a="mn">${t('no')}</button>`:`<button class="btn p" data-a="mn">${t('okb')}</button>`}</div></div></div>`:''}
